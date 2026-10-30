@@ -1,0 +1,16 @@
+namespace: rolowilde
+name: lcmirror
+version: 1.0.0
+readme: README.md
+authors:
+  - Rolo Wilde <git@rolowil.de>
+description: Repository mirror deployment
+license_file: LICENSE
+tags:
+  - application
+  - infrastructure
+dependencies: {}
+repository: https//github.com/rolowilde/lcmirror
+documentation: https://github.com/rolowilde/lcmirror/wiki
+homepage: https//github.com/rolowilde/lcmirror
+issues: https//github.com/rolowilde/lcmirror/issues
