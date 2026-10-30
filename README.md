@@ -1,10 +1,7 @@
 # lcmirror
 
-Free and Open Source Software repository mirror deployment solution. This
-Ansible playbook installs sync scripts and configures a web server (Caddy),
-crontab, vsftpd, and rsyncd.
-
-Used in production at University of Latvia: [ftp.linux.edu.lv](https://ftp.linux.edu.lv/)
+Repository mirror deployment with Ansible. Less boilerplate. In production at
+University of Latvia: [ftp.linux.edu.lv](https://ftp.linux.edu.lv/)
 
 ## Mirrored repositories
 
