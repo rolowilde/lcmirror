@@ -6,10 +6,6 @@
   ansible.builtin.import_playbook: playbooks/rsyncd.yml
   when: rsyncd | default(True)
 
-- name: Import caddy playbook
-  ansible.builtin.import_playbook: playbooks/caddy.yml
-  when: caddy | default(true)
-
 - name: Import vsftpd playbook
   ansible.builtin.import_playbook: playbooks/vsftpd.yml
   when: vsftpd | default(true)

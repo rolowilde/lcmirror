@@ -58,11 +58,6 @@
         that: ansible_facts.services['rsync.service'].state == 'running'
         fail_msg: "rsync.service is not running"
 
-    - name: Assert caddy is running
-      ansible.builtin.assert:
-        that: ansible_facts.services['caddy.service'].state == 'running'
-        fail_msg: "caddy.service is not running"
-
     - name: Assert vsftpd is running
       ansible.builtin.assert:
         that: ansible_facts.services['vsftpd.service'].state == 'running'
