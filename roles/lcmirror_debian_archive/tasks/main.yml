@@ -1,0 +1,42 @@
+---
+- name: Install script dependencies
+  ansible.builtin.package:
+    name: "{{ lcmirror_debian_archive_packages }}"
+    state: present
+
+- name: "Clone archvsync repository : archive"
+  ansible.builtin.git:
+    repo: "{{ lcmirror_debian_archive_repo_git }}"
+    version: "{{ lcmirror_debian_archive_repo_version }}"
+    dest: "{{ lcmirror_debian_archive_repo_path }}"
+
+- name: "Create target directory : archive"
+  ansible.builtin.file:
+    path: "{{ lcmirror_debian_archive_to }}"
+    owner: "{{ lcmirror_user }}"
+    group: "{{ lcmirror_group }}"
+    mode: '0755'
+    state: directory
+
+- name: "Create log directory : archive"
+  ansible.builtin.file:
+    path: "{{ lcmirror_debian_archive_logdir }}"
+    owner: "{{ lcmirror_user }}"
+    group: "{{ lcmirror_group }}"
+    mode: '0755'
+    state: directory
+
+- name: "Template ftpsync.conf : archive"
+  ansible.builtin.template:
+    src: ftpsync.conf.j2
+    dest: "{{ lcmirror_debian_archive_repo_path }}/etc/ftpsync.conf"
+    mode: '0644'
+
+- name: "Import cron role : archive"
+  ansible.builtin.import_role:
+    name: rolowilde.lcmirror.lcmirror_crontab
+  vars:
+    lcmirror_crontab_name: debian-archive
+    lcmirror_crontab_time: "{{ lcmirror_debian_archive_schedule }}"
+    lcmirror_crontab_job: "{{ lcmirror_debian_archive_job }}"
+  when: lcmirror_fedora_schedule is defined

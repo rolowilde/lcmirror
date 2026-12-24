@@ -1,0 +1,7 @@
+---
+lcmirror_fedora_packages: [zsh, curl, rsync, git]
+lcmirror_fedora_repo_git: https://pagure.io/forks/kruton/quick-fedora-mirror.git # PR with fixes
+lcmirror_fedora_repo_version: ee1f19fd449e6db65e164cd052141836712162e9
+lcmirror_fedora_repo_path: /opt/quick-fedora-mirror
+lcmirror_fedora_config_file: "{{ lcmirror_fedora_repo_path }}/quick-fedora-mirror.conf"
+lcmirror_fedora_job: "{{ lcmirror_fedora_repo_path }}/quick-fedora-mirror"

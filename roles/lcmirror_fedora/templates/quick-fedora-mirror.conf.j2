@@ -1,0 +1,75 @@
+{% if lcmirror_fedora_destd is defined %}
+DESTD={{ lcmirror_fedora_destd }}
+{% endif %}
+{% if lcmirror_fedora_timefile is defined %}
+TIMEFILE={{ lcmirror_fedora_timefile }}
+{% endif %}
+{% if lcmirror_fedora_remote is defined %}
+REMOTE={{ lcmirror_fedora_remote }}
+{% endif %}
+{% if lcmirror_fedora_master_module is defined %}
+MASTERMODULE={{ lcmirror_fedora_master_module }}
+{% endif %}
+{% if lcmirror_fedora_prebit_flip is defined %}
+PREBITFLIP={{ lcmirror_fedora_prebit_flip }}
+{% endif %}
+{% if lcmirror_fedora_mirror_buffet is defined %}
+MIRRORBUFFET={{ lcmirror_fedora_mirror_buffet }}
+{% endif %}
+{% if lcmirror_fedora_modules is defined %}
+MODULES=({{ lcmirror_fedora_modules | join(' ') }})
+{% endif %}
+{% if lcmirror_fedora_filterexp is defined %}
+FILTEREXP={{ lcmirror_fedora_filterexp }}
+{% endif %}
+{% if lcmirror_fedora_email_dest is defined %}
+EMAILDEST={{ lcmirror_fedora_email_dest }}
+{% endif %}
+{% if lcmirror_fedora_email_subject is defined %}
+EMAILSUBJECT={{ lcmirror_fedora_email_subject }}
+{% endif %}
+{% if lcmirror_fedora_verbose is defined %}
+VERBOSE={{ lcmirror_fedora_verbose }}
+{% endif %}
+{% if lcmirror_fedora_logjournal is defined %}
+LOGJOURNAL={{ lcmirror_fedora_logjournal }}
+{% endif %}
+{% if lcmirror_fedora_logfile is defined %}
+LOGFILE={{ lcmirror_fedora_logfile }}
+{% endif %}
+{% if lcmirror_fedora_logitems is defined %}
+LOGITEMS={{ lcmirror_fedora_logitems }}
+{% endif %}
+{% if lcmirror_fedora_rsync_timeout is defined %}
+RSYNCTIMEOUT={{ lcmirror_fedora_rsync_timeout }}
+{% endif %}
+{% if lcmirror_fedora_rsync_partialdirbug is defined %}
+RSYNC_PARTIAL_DIR_BUG={{ lcmirror_fedora_rsync_partialdirbug }}
+{% endif %}
+{% if lcmirror_fedora_warndelay is defined %}
+WARNDELAY={{ lcmirror_fedora_warndelay }}
+{% endif %}
+{% if lcmirror_fedora_maxretries is defined %}
+MAXRETRIES={{ lcmirror_fedora_maxretries }}
+{% endif %}
+{% if lcmirror_fedora_curl is defined %}
+CURL={{ lcmirror_fedora_curl }}
+{% endif %}
+{% if lcmirror_fedora_rsync is defined %}
+RSYNC={{ lcmirror_fedora_rsync }}
+{% endif %}
+{% if lcmirror_fedora_filelist is defined %}
+FILELIST=({{ lcmirror_fedora_filelist | join(' ') }})
+{% endif %}
+{% if lcmirror_fedora_extrafiles is defined %}
+EXTRAFILES=({{ lcmirror_fedora_extrafiles | join(' ') }})
+{% endif %}
+{% if lcmirror_fedora_rsync_opts is defined %}
+RSYNCOPTS=({{ lcmirror_fedora_rsync_opts | join(' ') }})
+{% endif %}
+{% if lcmirror_fedora_rsync_norecovery is defined %}
+NORSYNCRECOVERY={{ lcmirror_fedora_rsync_norecovery }}
+{% endif %}
+{% if lcmirror_fedora_keepdirtimes is defined %}
+KEEPDIRTIMES={{ lcmirror_fedora_keepdirtimes }}
+{% endif %}

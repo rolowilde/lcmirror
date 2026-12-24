@@ -1,0 +1,4 @@
+---
+lcmirror_mxlinux_isos_source_url: rsync://mirror.accum.se/mirror/mxlinux.org/isos/
+lcmirror_mxlinux_isos_lastupdate_url: https://mirror.accum.se/mirror/mxlinux.org/isos/TIME.txt
+lcmirror_mxlinux_isos_lastupdate_file: $TARGET/TIME.txt

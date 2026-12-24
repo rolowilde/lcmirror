@@ -1,0 +1,5 @@
+---
+lcmirror_mxlinux_packages_dirname: mxlinux
+lcmirror_mxlinux_packages_source_url: rsync://mirror.accum.se/mirror/mxlinux.org/packages/
+lcmirror_mxlinux_packages_logdir: /var/log/mxlinux
+lcmirror_mxlinux_packages_logfile: mirrorsync-packages.log

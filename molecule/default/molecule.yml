@@ -20,7 +20,7 @@ platforms:
 provisioner:
   name: ansible
   env:
-    ANSIBLE_ROLES_PATH: ../../.ansible/roles:../../roles/common:../../roles/mirrors:../../roles/services
+    ANSIBLE_ROLES_PATH: ../../roles:../../.ansible/roles:~/.ansible/roles
     INJECT_FACTS_AS_VARS: true
   inventory:
     group_vars:

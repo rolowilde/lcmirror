@@ -1,0 +1,4 @@
+---
+lcmirror_linuxmint_packages_source_url: rsync://rsync-packages.linuxmint.com/packages
+lcmirror_linuxmint_packages_logdir: /var/log/linuxmint
+lcmirror_linuxmint_packages_logfile: mirrorsync-packages.log

@@ -1,0 +1,4 @@
+---
+lcmirror_freebsd_source_url: rsync://ftp.de.freebsd.org/FreeBSD/
+lcmirror_freebsd_lastupdate_url: https://ftp.de.freebsd.org/FreeBSD/TIMESTAMP
+lcmirror_freebsd_lastupdate_file: $TARGET/TIMESTAMP

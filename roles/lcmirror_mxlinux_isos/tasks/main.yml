@@ -1,0 +1,6 @@
+---
+- name: Import lcmirror_script role
+  ansible.builtin.import_role:
+    name: rolowilde.lcmirror.lcmirror_script
+  vars:
+    lcmirror_script_name: mxlinux_isos

@@ -1,14 +1,23 @@
 ---
-- name: Create mirror root
-  ansible.builtin.file:
-    path: "{{ lcmirror_root }}"
-    state: directory
-    mode: '0755'
+- name: Create mirror group
+  ansible.builtin.group:
+    name: "{{ lcmirror_group }}"
+    system: true
+    state: present
 
 - name: Create mirror user
   ansible.builtin.user:
     name: "{{ lcmirror_user }}"
+    group: "{{ lcmirror_group }}"
     shell: /usr/sbin/nologin
     system: true
     password_lock: true
     home: "{{ lcmirror_root }}"
+
+- name: Create mirror root
+  ansible.builtin.file:
+    path: "{{ lcmirror_root }}"
+    owner: "{{ lcmirror_user }}"
+    group: "{{ lcmirror_group }}"
+    mode: '0755'
+    state: directory

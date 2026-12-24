@@ -1,0 +1,36 @@
+---
+- name: Install script dependencies
+  ansible.builtin.package:
+    name: "{{ lcmirror_fedora_packages }}"
+    state: present
+
+- name: Clone quick-fedora-mirror repository
+  ansible.builtin.git:
+    repo: "{{ lcmirror_fedora_repo_git }}"
+    version: "{{ lcmirror_fedora_repo_version }}"
+    dest: "{{ lcmirror_fedora_repo_path }}"
+
+- name: Touch fedora log file
+  ansible.builtin.file:
+    path: "{{ lcmirror_fedora_logfile }}"
+    owner: "{{ lcmirror_user }}"
+    group: "{{ lcmirror_group }}"
+    mode: '0644'
+    modification_time: preserve
+    access_time: preserve
+    state: touch
+
+- name: Template quick-fedora-mirror.conf
+  ansible.builtin.template:
+    src: quick-fedora-mirror.conf.j2
+    dest: "{{ lcmirror_fedora_config_file }}"
+    mode: '0644'
+
+- name: Import lcmirror_crontab role
+  ansible.builtin.import_role:
+    name: rolowilde.lcmirror.lcmirror_crontab
+  vars:
+    lcmirror_crontab_name: fedora
+    lcmirror_crontab_time: "{{ lcmirror_fedora_schedule }}"
+    lcmirror_crontab_job: "{{ lcmirror_fedora_job }} -c {{ lcmirror_fedora_config_file }}"
+  when: lcmirror_fedora_schedule is defined

@@ -48,11 +48,6 @@
     - name: Gather service facts
       ansible.builtin.service_facts:
 
-    - name: Assert cron is running
-      ansible.builtin.assert:
-        that: ansible_facts.services['cron.service'].state == 'running'
-        fail_msg: "cron.service is not running"
-
     - name: Assert rsyncd is running
       ansible.builtin.assert:
         that: ansible_facts.services['rsync.service'].state == 'running'

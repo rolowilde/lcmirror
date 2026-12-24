@@ -1,0 +1,4 @@
+---
+lcmirror_linuxmint_pub_source_url: rsync://pub.linuxmint.com/pub
+lcmirror_linuxmint_pub_logdir: /var/log/linuxmint
+lcmirror_linuxmint_pub_logfile: mirrorsync-iso.log

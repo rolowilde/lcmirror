@@ -1,0 +1,11 @@
+---
+- name: Assert variables
+  ansible.builtin.assert:
+    that:
+      - lcmirror_rsyncd_name is defined
+      - lcmirror_rsyncd_path is defined
+      - lcmirror_rsyncd_comment is defined
+
+- name: "Register rsyncd module : {{ lcmirror_rsyncd_name }}"
+  ansible.builtin.set_fact:
+    lcmirror_rsyncd_modules: "{{ lcmirror_rsyncd_modules + [{'name': lcmirror_rsyncd_name, 'path': lcmirror_rsyncd_path, 'comment': lcmirror_rsyncd_comment}] }}"

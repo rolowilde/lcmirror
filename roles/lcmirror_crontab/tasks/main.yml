@@ -1,0 +1,22 @@
+---
+- name: Assert variables
+  ansible.builtin.assert:
+    that:
+      - lcmirror_crontab_name is defined
+      - lcmirror_crontab_job is defined
+
+- name: "Split cron expression : {{ lcmirror_crontab_name }}"
+  ansible.builtin.set_fact:
+    __lcmirror_crontab_: "{{ lcmirror_crontab_time | default(lcmirror_crontab_noop) | ansible.builtin.split }}"
+
+- name: "Schedule cron job : {{ lcmirror_crontab_name }}"
+  ansible.builtin.cron:
+    name: "{{ lcmirror_crontab_name }}"
+    minute: "{{ __lcmirror_crontab_[0] }}"
+    hour: "{{ __lcmirror_crontab_[1] }}"
+    day: "{{ __lcmirror_crontab_[2] }}"
+    month: "{{ __lcmirror_crontab_[3] }}"
+    weekday: "{{ __lcmirror_crontab_[4] }}"
+    job: "{{ lcmirror_crontab_job }}"
+    user: "{{ lcmirror_user }}"
+    state: present

@@ -1,0 +1,4 @@
+---
+lcmirror_archlinux_source_url: rsync://mirror.accum.se/mirror/archlinux/
+lcmirror_archlinux_lastupdate_url: https://mirror.accum.se/mirror/archlinux/lastupdate
+lcmirror_archlinux_lastupdate_file: $TARGET/lastupdate

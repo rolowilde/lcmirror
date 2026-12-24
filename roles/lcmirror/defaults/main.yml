@@ -1,3 +1,4 @@
 ---
 lcmirror_user: mirror
+lcmirror_group: mirror
 lcmirror_root: /srv/mirror

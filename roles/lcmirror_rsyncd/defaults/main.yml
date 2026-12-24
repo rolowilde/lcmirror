@@ -1,0 +1,5 @@
+lcmirror_rsyncd_log_file: /var/log/rsyncd.log
+lcmirror_rsyncd_motd: "Welcome to {{ ansible_fqdn }}!"
+lcmirror_rsyncd_motd_file: /etc/rsyncd.motd
+lcmirror_rsyncd_pid_file: /var/run/rsyncd.pid
+lcmirror_rsyncd_modules: []

@@ -1,0 +1,28 @@
+---
+- name: "Set lcmirror_ubuntu_definition fact : {{ ubumirror }}"
+  ansible.builtin.set_fact:
+    lcmirror_ubuntu_definition:
+      dir: "{{ lookup('ansible.builtin.vars', 'lcmirror_ubuntu_' + ubumirror + '_dir') }}"
+      script: "{{ lcmirror_ubuntu_repo_path }}/ubu{{ ubumirror }}"
+      schedule: "{{ lookup('ansible.builtin.vars', 'lcmirror_ubuntu_' + ubumirror + '_schedule', default='') }}"
+
+- name: "Output ubumirror definition : {{ ubumirror }}"
+  ansible.builtin.debug:
+    var: lcmirror_ubuntu_definition
+
+- name: "Create dir : {{ ubumirror }}"
+  ansible.builtin.file:
+    path: "{{ lcmirror_ubuntu_definition.dir }}"
+    owner: "{{ lcmirror_user }}"
+    group: "{{ lcmirror_group }}"
+    mode: '0755'
+    state: directory
+
+- name: Import lcmirror_crontab role
+  ansible.builtin.import_role:
+    name: rolowilde.lcmirror.lcmirror_crontab
+  vars:
+    lcmirror_crontab_name: "ubuntu-{{ ubumirror }}"
+    lcmirror_crontab_time: "{{ lcmirror_ubuntu_definition.schedule }}"
+    lcmirror_crontab_job: "{{ lcmirror_ubuntu_definition.script }}"
+  when: lcmirror_ubuntu_definition.schedule != ""

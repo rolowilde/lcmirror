@@ -1,0 +1,35 @@
+---
+- name: Install script dependencies
+  ansible.builtin.package:
+    name: "{{ lcmirror_ubuntu_packages }}"
+    state: present
+
+- name: Clone ubumirror repository
+  ansible.builtin.git:
+    repo: "{{ lcmirror_ubuntu_repo_git }}"
+    version: "{{ lcmirror_ubuntu_repo_version }}"
+    dest: "{{ lcmirror_ubuntu_repo_path }}"
+
+- name: Template ubumirror.conf
+  ansible.builtin.template:
+    src: ubumirror.conf.j2
+    dest: /etc/ubumirror.conf
+    mode: '0644'
+
+- name: Create log directory
+  ansible.builtin.file:
+    path: "{{ lcmirror_ubuntu_logdir }}"
+    owner: "{{ lcmirror_user }}"
+    group: "{{ lcmirror_group }}"
+    mode: '0755'
+    state: directory
+
+- name: Include ubumirrors
+  ansible.builtin.include_tasks:
+    file: ubumirror.yml
+  loop: "{{ lcmirror_ubuntu_mirrors }}"
+  loop_control:
+    loop_var: lcmirror_ubuntu_mirror
+  vars:
+    ubumirror: "{{ lcmirror_ubuntu_mirror }}"
+  when: lookup("ansible.builtin.vars", "lcmirror_ubuntu_" + lcmirror_ubuntu_mirror)

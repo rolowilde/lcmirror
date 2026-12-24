@@ -1,3 +1,16 @@
 ---
 - name: Converge
-  ansible.builtin.import_playbook: ../../site.yml
+  hosts: all
+  roles:
+    - role: rolowilde.lcmirror.lcmirror_archlinux
+    - role: rolowilde.lcmirror.lcmirror_debian_archive
+    - role: rolowilde.lcmirror.lcmirror_debian_cd
+    - role: rolowilde.lcmirror.lcmirror_fedora
+    - role: rolowilde.lcmirror.lcmirror_freebsd
+    - role: rolowilde.lcmirror.lcmirror_linuxmint_packages
+    - role: rolowilde.lcmirror.lcmirror_linuxmint_pub
+    - role: rolowilde.lcmirror.lcmirror_mxlinux_isos
+    - role: rolowilde.lcmirror.lcmirror_mxlinux_packages
+    - role: rolowilde.lcmirror.lcmirror_ubuntu
+    - role: rolowilde.lcmirror.lcmirror_rsyncd
+    - role: rolowilde.lcmirror.lcmirror_vsftpd

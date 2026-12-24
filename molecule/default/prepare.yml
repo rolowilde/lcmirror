@@ -5,3 +5,8 @@
     - name: Update package cache
       ansible.builtin.package:
         update_cache: true
+
+    - name: Install cron
+      ansible.builtin.package:
+        name: cron
+        state: present

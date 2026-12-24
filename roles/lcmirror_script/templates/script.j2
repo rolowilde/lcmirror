@@ -1,0 +1,61 @@
+#!/bin/bash
+TARGET="{{ _lcmirror_script_target }}"
+LOCK="{{ _lcmirror_script_vars.lock }}"
+SOURCE_URL="{{ _lcmirror_script_vars.source_url }}"
+LASTUPDATE_URL="{{ _lcmirror_script_vars.lastupdate_url }}"
+LASTUPDATE_FILE="{{ _lcmirror_script_vars.lastupdate_file }}"
+LOGFILE="{{ _lcmirror_script_vars.logdir }}/{{ _lcmirror_script_vars.logfile }}"
+LOGCYCLE={{ _lcmirror_script_vars.logcycle }}
+RSYNC_OPTIONS=(
+	-rlptH
+	--safe-links
+	--delete-delay
+	--delay-updates
+	--timeout={{ _lcmirror_script_vars.timeout }}
+	--contimeout={{ _lcmirror_script_vars.contimeout }}
+	--no-motd
+{% for opt in _lcmirror_script_vars.rsync_options %}
+	{{ opt }}
+{% endfor %}
+)
+
+log() {
+	echo "$(date '+%Y-%m-%d %H:%M:%S') $(basename "$0")[$$]: $1"
+}
+
+rsync_cmd() {
+	[[ -z "$3" ]] || RSYNC_OPTIONS+=("$3")
+	log "run rsync ${RSYNC_OPTIONS[*]}"
+	rsync "${RSYNC_OPTIONS[@]}" "$1" "$2"
+	log "rsync exit code: $?"
+}
+
+exec >> $LOGFILE
+
+trap 'rm -f "$LOCK" &>/dev/null && savelog -c $LOGCYCLE -n "$LOGFILE" &>/dev/null' EXIT
+
+exec 9>"${LOCK}"
+if ! flock -n 9; then
+	trap - EXIT
+	log "exit due to running sync"
+	exit 1
+fi
+
+if [[ -f "$LASTUPDATE_FILE" ]]; then
+	if diff -b <(curl -Ls "$LASTUPDATE_URL") "$LASTUPDATE_FILE" >/dev/null; then
+		log "exit due to no updates"
+		exit 0
+	fi
+fi
+
+{% if _lcmirror_script_vars.prescript %}
+{{ _lcmirror_script_vars.prescript }}
+
+{% endif %}
+rsync_cmd "$SOURCE_URL" "$TARGET" -v
+{% if _lcmirror_script_vars.postscript %}
+
+{{ _lcmirror_script_vars.postscript }}
+{% endif %}
+
+log "done"

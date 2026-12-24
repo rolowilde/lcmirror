@@ -1,0 +1,23 @@
+{{ ansible_managed | comment }}
+anon_root={{ lcmirror_root }}
+dirmessage_enable={{ lcmirror_vsftpd_dirmessage_enable | ansible.builtin.ternary('YES', 'NO') }}
+xferlog_enable={{ lcmirror_vsftpd_xferlog_enable | ansible.builtin.ternary('YES', 'NO') }}
+connect_from_port_20={{ lcmirror_vsftpd_connect_from_port_20 | ansible.builtin.ternary('YES', 'NO') }}
+xferlog_file={{ lcmirror_vsftpd_xferlog_file }}
+xferlog_std_format={{ lcmirror_vsftpd_xferlog_std_format | ansible.builtin.ternary('YES', 'NO') }}
+idle_session_timeout={{ lcmirror_vsftpd_idle_session_timeout }}
+data_connection_timeout={{ lcmirror_vsftpd_data_connection_timeout }}
+ftpd_banner={{ lcmirror_vsftpd_ftpd_banner }}
+listen={{ lcmirror_vsftpd_listen | ansible.builtin.ternary('YES', 'NO') }}
+listen_ipv6={{ lcmirror_vsftpd_listen_ipv6 | ansible.builtin.ternary('YES', 'NO') }}
+use_localtime={{ lcmirror_vsftpd_use_localtime | ansible.builtin.ternary('YES', 'NO') }}
+{% if lcmirror_vsftpd_rsa_cert_file is defined %}
+rsa_cert_file={{ lcmirror_vsftpd_rsa_cert_file }}
+{% endif %}
+{% if lcmirror_vsftpd_rsa_private_key_file is defined %}
+rsa_private_key_file={{ lcmirror_vsftpd_rsa_private_key_file }}
+{% endif %}
+ssl_enable={{ lcmirror_vsftpd_ssl_enable | ansible.builtin.ternary('YES', 'NO') }}
+pasv_enable={{ lcmirror_vsftpd_pasv_enable | ansible.builtin.ternary('YES', 'NO') }}
+pasv_max_port={{ lcmirror_vsftpd_pasv_max_port }}
+pasv_min_port={{ lcmirror_vsftpd_pasv_min_port }}

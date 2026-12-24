@@ -1,0 +1,6 @@
+lcmirror_debian_cd_mirrorname: "{{ ansible_fqdn }}"
+lcmirror_debian_cd_logdir: /var/log/debian
+lcmirror_debian_cd_source_url: rsync://cdimage.debian.org/debian-cd/
+lcmirror_debian_cd_lastupdate_url: https://cdimage.debian.org/debian-cd/project/trace/cdimage.debian.org
+lcmirror_debian_cd_lastupdate_file: "$TARGET/project/trace/{{ lcmirror_debian_cd_mirrorname }}"
+lcmirror_debian_cd_postscript: curl --clobber -Lo "$LASTUPDATE_FILE" "$LASTUPDATE_URL" >/dev/null

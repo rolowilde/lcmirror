@@ -1,0 +1,26 @@
+---
+lcmirror_ubuntu_logdir: /var/log/ubuntu
+lcmirror_ubuntu_hostname: "{{ ansible_fqdn }}"
+lcmirror_ubuntu_speed: 0
+lcmirror_ubuntu_ipv6: 0
+lcmirror_ubuntu_io_timeout: 600
+
+lcmirror_ubuntu_archive: true
+lcmirror_ubuntu_archive_dir: "{{ lcmirror_root }}/ubuntu"
+lcmirror_ubuntu_archive_mirror: rsync://rsync.archive.ubuntu.com/ubuntu
+
+lcmirror_ubuntu_cdimage: true
+lcmirror_ubuntu_cdimage_dir: "{{ lcmirror_root }}/ubuntu-cdimage"
+lcmirror_ubuntu_cdimage_mirror: rsync://rsync.cdimage.ubuntu.com/cdimage
+
+lcmirror_ubuntu_release: true
+lcmirror_ubuntu_release_dir: "{{ lcmirror_root }}/ubuntu-releases"
+lcmirror_ubuntu_release_mirror: rsync://rsync.releases.ubuntu.com/releases
+
+lcmirror_ubuntu_ports: true
+lcmirror_ubuntu_ports_dir: "{{ lcmirror_root }}/ubuntu-ports"
+lcmirror_ubuntu_ports_mirror: rsync://rsync.ports.ubuntu.com/ubuntu-ports
+
+lcmirror_ubuntu_cloudimage: true
+lcmirror_ubuntu_cloudimage_dir: "{{ lcmirror_root }}/ubuntu-cloud-images"
+lcmirror_ubuntu_cloudimage_mirror: rsync://cloud-images.ubuntu.com/cloud-images

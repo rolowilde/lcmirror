@@ -1,0 +1,7 @@
+---
+lcmirror_debian_archive_to: "{{ lcmirror_root }}/debian"
+lcmirror_debian_archive_mirrorname: "{{ ansible_fqdn }}"
+lcmirror_debian_archive_rsync_host: ftp.acc.umu.se
+lcmirror_debian_archive_rsync_path: debian
+lcmirror_debian_archive_logdir: /var/log/debian
+lcmirror_debian_archive_schedule: "{{ lcmirror_cron_noop }}"

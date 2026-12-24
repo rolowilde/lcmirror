@@ -1,0 +1,12 @@
+{{ ansible_managed | comment }}
+read only = yes
+syslog facility = local5
+log file = {{ lcmirror_rsyncd_log_file }}
+motd file = {{ lcmirror_rsyncd_motd_file }}
+pid file = {{ lcmirror_rsyncd_pid_file }}
+{% for module in lcmirror_rsyncd_modules %}
+
+[{{ module.name }}]
+path = {{ module.path }}
+comment = {{ module.comment }}
+{% endfor %}

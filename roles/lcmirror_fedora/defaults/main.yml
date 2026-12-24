@@ -1,0 +1,7 @@
+---
+lcmirror_fedora_destd: "{{ lcmirror_root }}"
+lcmirror_fedora_timefile: /tmp/quick-fedora-mirror
+lcmirror_fedora_remote: rsync://dl.fedoraproject.org
+lcmirror_fedora_master_module: fedora-buffet
+lcmirror_fedora_modules: [fedora-enchilada, fedora-epel]
+lcmirror_fedora_logfile: /var/log/fedora.log

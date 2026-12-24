@@ -1,0 +1,63 @@
+{% if lcmirror_ubuntu_email is defined %}
+EMAIL={{ lcmirror_ubuntu_email }}
+{% endif %}
+{% if lcmirror_ubuntu_hostname is defined %}
+HOSTNAME={{ lcmirror_ubuntu_hostname }}
+{% endif %}
+{% if lcmirror_ubuntu_speed is defined %}
+SPEED={{ lcmirror_ubuntu_speed }}
+{% endif %}
+{% if lcmirror_ubuntu_io_timeout is defined %}
+IO_TIMEOUT={{ lcmirror_ubuntu_io_timeout }}
+{% endif %}
+{% if lcmirror_ubuntu_ipv6 is defined %}
+IPV6={{ lcmirror_ubuntu_ipv6 }}
+{% endif %}
+{% if lcmirror_ubuntu_archive_dir is defined %}
+UBUARC_DIR={{ lcmirror_ubuntu_archive_dir }}
+{% endif %}
+{% if lcmirror_ubuntu_cdimage_dir is defined %}
+UBUCDI_DIR={{ lcmirror_ubuntu_cdimage_dir }}
+{% endif %}
+{% if lcmirror_ubuntu_release_mirror is defined %}
+UBUREL_DIR={{ lcmirror_ubuntu_release_dir }}
+{% endif %}
+{% if lcmirror_ubuntu_ports_mirror is defined %}
+UBUPOR_DIR={{ lcmirror_ubuntu_ports_dir }}
+{% endif %}
+{% if lcmirror_ubuntu_cloudimage_dir is defined %}
+UBUCLOUD_DIR={{ lcmirror_ubuntu_cloudimage_dir }}
+{% endif %}
+{% if lcmirror_ubuntu_logdir is defined %}
+LOGDIR={{ lcmirror_ubuntu_logdir }}
+{% endif %}
+{% if lcmirror_ubuntu_archive_mirror is defined %}
+UBUARC_MIRROR={{ lcmirror_ubuntu_archive_mirror }}
+{% endif %}
+{% if lcmirror_ubuntu_cdimage_mirror is defined %}
+UBUCDI_MIRROR={{ lcmirror_ubuntu_cdimage_mirror }}
+{% endif %}
+{% if lcmirror_ubuntu_release_mirror is defined %}
+UBUREL_MIRROR={{ lcmirror_ubuntu_release_mirror }}
+{% endif %}
+{% if lcmirror_ubuntu_ports_mirror is defined %}
+UBUPOR_MIRROR={{ lcmirror_ubuntu_ports_mirror }}
+{% endif %}
+{% if lcmirror_ubuntu_cloudimage_mirror is defined %}
+UBUCLOUD_MIRROR={{ lcmirror_ubuntu_cloudimage_mirror }}
+{% endif %}
+{% if lcmirror_ubuntu_archive_exclude is defined %}
+UBUARC_EXCLUDE={{ lcmirror_ubuntu_archive_exclude }}
+{% endif %}
+{% if lcmirror_ubuntu_cdimage_exclude is defined %}
+UBUCDI_EXCLUDE={{ lcmirror_ubuntu_cdimage_exclude }}
+{% endif %}
+{% if lcmirror_ubuntu_release_exclude is defined %}
+UBUREL_EXCLUDE={{ lcmirror_ubuntu_release_exclude }}
+{% endif %}
+{% if lcmirror_ubuntu_ports_exclude is defined %}
+UBUPOR_EXCLUDE={{ lcmirror_ubuntu_ports_exclude }}
+{% endif %}
+{% if lcmirror_ubuntu_cloudimage_exclude is defined %}
+UBUCLOUD_EXCLUDE={{ lcmirror_ubuntu_cloudimage_exclude }}
+{% endif %}

@@ -1,0 +1,132 @@
+{% if lcmirror_debian_archive_mirrorname is defined %}
+MIRRORNAME={{ lcmirror_debian_archive_mirrorname }}
+{% endif %}
+{% if lcmirror_debian_archive_to is defined %}
+TO={{ lcmirror_debian_archive_to }}
+{% endif %}
+{% if lcmirror_debian_archive_mailto is defined %}
+MAILTO={{ lcmirror_debian_archive_mailto }}
+{% endif %}
+{% if lcmirror_debian_archive_hub is defined %}
+HUB={{ lcmirror_debian_archive_hub | lower }}
+{% endif %}
+{% if lcmirror_debian_archive_rsync_host is defined %}
+RSYNC_HOST={{ lcmirror_debian_archive_rsync_host }}
+{% endif %}
+{% if lcmirror_debian_archive_rsync_path is defined %}
+RSYNC_PATH={{ lcmirror_debian_archive_rsync_path }}
+{% endif %}
+{% if lcmirror_debian_archive_rsync_user is defined %}
+RSYNC_USER={{ lcmirror_debian_archive_rsync_user }}
+{% endif %}
+{% if lcmirror_debian_archive_rsync_password is defined %}
+RSYNC_PASSWORD={{ lcmirror_debian_archive_rsync_password }}
+{% endif %}
+{% if lcmirror_debian_archive_rsync_transport is defined %}
+RSYNC_TRANSPORT={{ lcmirror_debian_archive_rsync_transport }}
+{% endif %}
+{% if lcmirror_debian_archive_rsync_ssl_port is defined %}
+RSYNC_SSL_PORT={{ lcmirror_debian_archive_rsync_ssl_port }}
+{% endif %}
+{% if lcmirror_debian_archive_rsync_ssl_capath is defined %}
+RSYNC_SSL_CAPATH={{ lcmirror_debian_archive_rsync_ssl_capath }}
+{% endif %}
+{% if lcmirror_debian_archive_rsync_ssl_method is defined %}
+RSYNC_SSL_METHOD={{ lcmirror_debian_archive_rsync_ssl_method }}
+{% endif %}
+{% if lcmirror_debian_archive_rsync_proxy is defined %}
+RSYNC_PROXY={{ lcmirror_debian_archive_rsync_proxy }}
+{% endif %}
+{% if lcmirror_debian_archive_info_maintainer is defined %}
+INFO_MAINTAINER={{ lcmirror_debian_archive_info_maintainer }}
+{% endif %}
+{% if lcmirror_debian_archive_info_sponsor is defined %}
+INFO_SPONSOR={{ lcmirror_debian_archive_info_sponsor }}
+{% endif %}
+{% if lcmirror_debian_archive_info_country is defined %}
+INFO_COUNTRY={{ lcmirror_debian_archive_info_country }}
+{% endif %}
+{% if lcmirror_debian_archive_info_location is defined %}
+INFO_LOCATION={{ lcmirror_debian_archive_info_location }}
+{% endif %}
+{% if lcmirror_debian_archive_info_throughput is defined %}
+INFO_THROUGHPUT={{ lcmirror_debian_archive_info_throughput }}
+{% endif %}
+{% if lcmirror_debian_archive_arch_include is defined %}
+ARCH_INCLUDE={{ lcmirror_debian_archive_arch_include }}
+{% endif %}
+{% if lcmirror_debian_archive_arch_exclude is defined %}
+ARCH_EXCLUDE={{ lcmirror_debian_archive_arch_exclude }}
+{% endif %}
+{% if lcmirror_debian_archive_exclude is defined %}
+EXCLUDE={{ lcmirror_debian_archive_exclude }}
+{% endif %}
+{% if lcmirror_debian_archive_logdir is defined %}
+LOGDIR={{ lcmirror_debian_archive_logdir }}
+{% endif %}
+{% if lcmirror_debian_archive_log is defined %}
+LOG={{ lcmirror_debian_archive_log }}
+{% endif %}
+{% if lcmirror_debian_archive_errorsonly is defined %}
+ERRORSONLY={{ lcmirror_debian_archive_errorsonly | lower }}
+{% endif %}
+{% if lcmirror_debian_archive_fulllogs is defined %}
+FULLLOGS={{ lcmirror_debian_archive_fulllogs | lower }}
+{% endif %}
+{% if lcmirror_debian_archive_logrotate is defined %}
+LOGROTATE={{ lcmirror_debian_archive_logrotate }}
+{% endif %}
+{% if lcmirror_debian_archive_locktimeout is defined %}
+LOCKTIMEOUT={{ lcmirror_debian_archive_locktimeout }}
+{% endif %}
+{% if lcmirror_debian_archive_uipsleep is defined %}
+UIPSLEEP={{ lcmirror_debian_archive_uipsleep }}
+{% endif %}
+{% if lcmirror_debian_archive_uipretries is defined %}
+UIPRETRIES={{ lcmirror_debian_archive_uipretries }}
+{% endif %}
+{% if lcmirror_debian_archive_tracehost is defined %}
+TRACEHOST={{ lcmirror_debian_archive_tracehost }}
+{% endif %}
+{% if lcmirror_debian_archive_rsync is defined %}
+RSYNC={{ lcmirror_debian_archive_rsync }}
+{% endif %}
+{% if lcmirror_debian_archive_rsync_extra is defined %}
+RSYNC_EXTRA={{ lcmirror_debian_archive_rsync_extra }}
+{% endif %}
+{% if lcmirror_debian_archive_rsync_bw is defined %}
+RSYNC_BW={{ lcmirror_debian_archive_rsync_bw }}
+{% endif %}
+{% if lcmirror_debian_archive_rsync_options is defined %}
+RSYNC_OPTIONS={{ lcmirror_debian_archive_rsync_options }}
+{% endif %}
+{% if lcmirror_debian_archive_rsync_options1 is defined %}
+RSYNC_OPTIONS1={{ lcmirror_debian_archive_rsync_options1 }}
+{% endif %}
+{% if lcmirror_debian_archive_rsync_options2 is defined %}
+RSYNC_OPTIONS2={{ lcmirror_debian_archive_rsync_options2 }}
+{% endif %}
+{% if lcmirror_debian_archive_callbackuser is defined %}
+CALLBACKUSER={{ lcmirror_debian_archive_callbackuser }}
+{% endif %}
+{% if lcmirror_debian_archive_callbackhost is defined %}
+CALLBACKHOST={{ lcmirror_debian_archive_callbackhost }}
+{% endif %}
+{% if lcmirror_debian_archive_callbackkey is defined %}
+CALLBACKKEY={{ lcmirror_debian_archive_callbackkey }}
+{% endif %}
+{% if lcmirror_debian_archive_hook1 is defined %}
+HOOK1={{ lcmirror_debian_archive_hook1 }}
+{% endif %}
+{% if lcmirror_debian_archive_hook2 is defined %}
+HOOK2={{ lcmirror_debian_archive_hook2 }}
+{% endif %}
+{% if lcmirror_debian_archive_hook3 is defined %}
+HOOK3={{ lcmirror_debian_archive_hook3 }}
+{% endif %}
+{% if lcmirror_debian_archive_hook4 is defined %}
+HOOK4={{ lcmirror_debian_archive_hook4 }}
+{% endif %}
+{% if lcmirror_debian_archive_hook5 is defined %}
+HOOK5={{ lcmirror_debian_archive_hook5 }}
+{% endif %}

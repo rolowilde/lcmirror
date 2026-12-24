@@ -1,0 +1,73 @@
+---
+- name: Assert lcmirror_script_name is not empty
+  ansible.builtin.assert:
+    that: lcmirror_script_name | default('', true) | trim != ''
+
+- name: Set _lcmirror_script_name fact
+  ansible.builtin.set_fact:
+    _lcmirror_script_name: "{{ lcmirror_script_name | replace('_', '-') }}"
+
+- name: "Set _lcmirror_script_vars fact : {{ _lcmirror_script_name }}"
+  ansible.builtin.set_fact:
+    _lcmirror_script_vars:
+      packages: "{{ lookup('ansible.builtin.vars', 'lcmirror_' + lcmirror_script_name + '_packages', default=['bash', 'curl', 'rsync']) }}"
+      script: >-
+        {{ lookup('ansible.builtin.vars', 'lcmirror_' + lcmirror_script_name + '_script', default='/usr/local/bin/mirrorsync-' + _lcmirror_script_name) }}
+      dirname: "{{ lookup('ansible.builtin.vars', 'lcmirror_' + lcmirror_script_name + '_dirname', default=_lcmirror_script_name) }}"
+      lock: "{{ lookup('ansible.builtin.vars', 'lcmirror_' + lcmirror_script_name + '_lock', default='/tmp/mirrorsync-' + _lcmirror_script_name + '.lck') }}"
+      source_url: "{{ lookup('ansible.builtin.vars', 'lcmirror_' + lcmirror_script_name + '_source_url') }}"
+      lastupdate_url: "{{ lookup('ansible.builtin.vars', 'lcmirror_' + lcmirror_script_name + '_lastupdate_url', default='') }}"
+      lastupdate_file: "{{ lookup('ansible.builtin.vars', 'lcmirror_' + lcmirror_script_name + '_lastupdate_file', default='') }}"
+      logdir: "{{ lookup('ansible.builtin.vars', 'lcmirror_' + lcmirror_script_name + '_logdir', default='/var/log/' + _lcmirror_script_name) }}"
+      logfile: "{{ lookup('ansible.builtin.vars', 'lcmirror_' + lcmirror_script_name + '_logfile', default='mirrorsync.log') }}"
+      logcycle: "{{ lookup('ansible.builtin.vars', 'lcmirror_' + lcmirror_script_name + '_logcycle', default=7) }}"
+      timeout: "{{ lookup('ansible.builtin.vars', 'lcmirror_' + lcmirror_script_name + '_timeout', default=600) }}"
+      contimeout: "{{ lookup('ansible.builtin.vars', 'lcmirror_' + lcmirror_script_name + '_contimeout', default=60) }}"
+      rsync_options: "{{ lookup('ansible.builtin.vars', 'lcmirror_' + lcmirror_script_name + '_rsync_options', default=[]) }}"
+      prescript: "{{ lookup('ansible.builtin.vars', 'lcmirror_' + lcmirror_script_name + '_prescript', default='') }}"
+      postscript: "{{ lookup('ansible.builtin.vars', 'lcmirror_' + lcmirror_script_name + '_postscript', default='') }}"
+      schedule: "{{ lookup('ansible.builtin.vars', 'lcmirror_' + lcmirror_script_name + '_schedule', default='') }}"
+
+- name: "Set _lcmirror_script_target fact : {{ _lcmirror_script_name }}"
+  ansible.builtin.set_fact:
+    _lcmirror_script_target: "{{ lcmirror_root }}/{{ _lcmirror_script_vars.dirname }}"
+
+- name: "Output mirrorsync definition : {{ _lcmirror_script_name }}"
+  ansible.builtin.debug:
+    var: _lcmirror_script_vars
+
+- name: "Install packages : {{ _lcmirror_script_name }}"
+  ansible.builtin.package:
+    name: "{{ _lcmirror_script_vars.packages }}"
+    state: present
+
+- name: "Create target directory : {{ _lcmirror_script_name }}"
+  ansible.builtin.file:
+    path: "{{ _lcmirror_script_target }}"
+    owner: "{{ lcmirror_user }}"
+    group: "{{ lcmirror_group }}"
+    mode: '0755'
+    state: directory
+
+- name: "Create log directory : {{ _lcmirror_script_name }}"
+  ansible.builtin.file:
+    path: "{{ _lcmirror_script_vars.logdir }}"
+    owner: "{{ lcmirror_user }}"
+    group: "{{ lcmirror_group }}"
+    mode: '0755'
+    state: directory
+
+- name: "Template mirrorsync script : {{ _lcmirror_script_name }}"
+  ansible.builtin.template:
+    src: script.j2
+    dest: "{{ _lcmirror_script_vars.script }}"
+    mode: '0755'
+
+- name: Import lcmirror_crontab role
+  ansible.builtin.import_role:
+    name: rolowilde.lcmirror.lcmirror_crontab
+  vars:
+    lcmirror_crontab_name: "{{ _lcmirror_script_name }}"
+    lcmirror_crontab_time: "{{ _lcmirror_script_vars.schedule }}"
+    lcmirror_crontab_job: "{{ _lcmirror_script_vars.script }}"
+  when: _lcmirror_script_vars.schedule != ""
